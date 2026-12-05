@@ -3,8 +3,13 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Home | Lao Homely Restaurant</title>
-<meta name="description" content="Home - Lao Homely Restaurant, Phonxay Village, Pakse District, Champasak Province">
+<title>Lao Homely Restaurant | Authentic Lao Homestyle Food in Pakse</title>
+<meta name="description" content="Lao Homely Restaurant in Phonxay Village, Pakse, Champasak. Authentic Lao homestyle cooking, cozy atmosphere, open from 10:30.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Lao Homely Restaurant — Authentic Lao Food in Pakse">
+<meta property="og:description" content="Real Lao homestyle cooking in the heart of Pakse. Cozy Christmas atmosphere, open from 10:30. View menu &amp; book your table!">
+<meta property="og:image" content="https://laohomelyrestaurant.github.io/lao-homely-website/images/mat-tien-quan.jpg">
+<meta property="og:url" content="https://laohomelyrestaurant.github.io/lao-homely-website/index.html">
 <link rel="stylesheet" href="css/style.css?v=20261125e">
 
 </head>
@@ -50,6 +55,25 @@
       <div class="hero-actions">
         <a class="btn btn-primary" href="menu.html"><span class="lang-lo">ເບິ່ງເມນູ / ສັ່ງອາຫານ</span><span class="lang-en">View Menu / Order</span><span class="lang-vi">Xem thực đơn / Đặt món</span></a>
         <a class="btn btn-outline" href="lien-he.html"><span class="lang-lo">ຕິດຕໍ່ຈອງໂຕະ</span><span class="lang-en">Contact Us</span><span class="lang-vi">Liên hệ đặt bàn</span></a>
+      </div>
+    </div>
+  </section>
+  <section class="section noel-showcase">
+    <div class="section-inner noel-grid">
+      <div class="noel-video-wrap">
+        <video id="noel-promo-video" controls playsinline preload="metadata" poster="video/noel-2026-poster.jpg">
+          <source src="video/noel-2026.mp4" type="video/mp4">
+        </video>
+      </div>
+      <div class="noel-copy">
+        <p class="noel-badge">✦ <span class="lang-lo">ສຸກສັນວັນຄຣິດສະມາດ 2026</span><span class="lang-en">MERRY CHRISTMAS 2026</span><span class="lang-vi">GIÁNG SINH AN LÀNH 2026</span> ✦</p>
+        <h2 class="section-title"><span class="lang-lo">ບັນຍາກາດຄຣິດສະມາດອັນອົບອຸ່ນທີ່ ລາວໂຮມລີ້</span><span class="lang-en">Warm Christmas Vibes at Lao Homely</span><span class="lang-vi">Không gian Giáng sinh ấm cúng tại Lao Homely</span></h2>
+        <p><span class="lang-lo">ມາສຳຜັດບັນຍາກາດແຫ່ງຄວາມສຸກ, ຖ່າຍຮູບເຊັກອິນກັບຕົ້ນຄຣິດສະມາດສວຍງາມ ແລະ ຊີມອາຫານລາວແທ້ໆ ກັບຄອບຄົວ ແລະ ໝູ່ເພື່ອນ.</span><span class="lang-en">Step into our cozy festive dining room, snap photos by our glowing Christmas tree, and enjoy authentic Lao homestyle dishes with family and friends.</span><span class="lang-vi">Ghé quán tận hưởng không khí lễ hội ấm áp, check-in bên cây thông Noel lung linh và thưởng thức các món Lào chuẩn vị gia đình bên người thân, bạn bè.</span></p>
+        <p class="noel-hours">🕒 <span class="lang-lo">ເປີດບໍລິການແຕ່ 10:30 ໂມງ ທຸກມື້</span><span class="lang-en">Open daily from 10:30 AM</span><span class="lang-vi">Mở cửa từ 10:30 hàng ngày</span></p>
+        <div class="noel-cta">
+          <a class="btn btn-primary" href="menu.html"><span class="lang-lo">ເບິ່ງເມນູ</span><span class="lang-en">Explore Menu</span><span class="lang-vi">Xem thực đơn</span></a>
+          <a class="btn btn-outline noel-btn-map" href="https://www.google.com/maps/place/Lao+Homely+Restaurant/@15.1215775,105.8019002,17z" target="_blank" rel="noopener"><span class="lang-lo">ນຳທາງ Google Maps</span><span class="lang-en">Get Directions</span><span class="lang-vi">Chỉ đường Google Maps</span></a>
+        </div>
       </div>
     </div>
   </section>
@@ -125,5 +149,148 @@
   <script src="js/cart.js?v=20261125c"></script>
   <script src="js/main.js?v=20260714f"></script>
   <script src="js/dac-san.js?v=20261125g"></script>
+  <style>
+    .noel-showcase {
+      background: linear-gradient(135deg, #2a0a0d 0%, #4a1217 55%, #24080a 100%);
+      color: #fff8ee;
+    }
+    .noel-grid {
+      display: grid;
+      grid-template-columns: minmax(260px, 340px) 1fr;
+      gap: 36px;
+      align-items: center;
+    }
+    .noel-video-wrap {
+      border-radius: 24px;
+      overflow: hidden;
+      border: 2px solid #f3c669;
+      box-shadow: 0 18px 46px rgba(0, 0, 0, 0.45);
+      background: #140506;
+      aspect-ratio: 9 / 16;
+      max-height: 580px;
+      margin: 0 auto;
+      width: 100%;
+    }
+    .noel-video-wrap video {
+      width: 100%;
+      height: 100%;
+      display: block;
+      object-fit: cover;
+    }
+    .noel-badge {
+      display: inline-block;
+      margin: 0 0 14px;
+      padding: 6px 16px;
+      border-radius: 999px;
+      border: 1px solid #f3c669;
+      background: rgba(139, 30, 36, 0.72);
+      color: #f3c669;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+    }
+    .noel-copy .section-title { color: #fff8ee; margin-top: 0; }
+    .noel-copy p { color: rgba(255, 248, 238, 0.9); line-height: 1.65; }
+    .noel-hours {
+      display: inline-block;
+      padding: 10px 18px;
+      border-radius: 12px;
+      background: rgba(243, 198, 105, 0.14);
+      border: 1px solid rgba(243, 198, 105, 0.5);
+      color: #f3c669 !important;
+      font-weight: 700;
+      margin: 8px 0 18px;
+    }
+    .noel-cta { display: flex; flex-wrap: wrap; gap: 12px; }
+    .noel-btn-map { border-color: #f3c669; color: #f3c669; }
+    .noel-btn-map:hover { background: #f3c669; color: #2a0a0d; }
+    @media (max-width: 780px) {
+      .noel-grid { grid-template-columns: 1fr; text-align: center; }
+      .noel-cta { justify-content: center; }
+    }
+    .noel-music-btn {
+      position: fixed;
+      right: 18px;
+      bottom: 20px;
+      z-index: 999;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 16px;
+      border-radius: 999px;
+      border: 1.5px solid #f3c669;
+      background: linear-gradient(135deg, #8b1e24, #5c1015);
+      color: #fff8ee;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.28);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .noel-music-btn:hover { transform: translateY(-2px); box-shadow: 0 12px 28px rgba(0, 0, 0, 0.34); }
+    .noel-music-btn .nm-icon { font-size: 16px; line-height: 1; }
+    .noel-music-btn.is-playing .nm-icon { animation: nmPulse 1.4s ease-in-out infinite; }
+    .noel-music-btn .nm-stop { display: none; }
+    .noel-music-btn.is-playing .nm-play { display: none; }
+    .noel-music-btn.is-playing .nm-stop { display: inline; }
+    @keyframes nmPulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.2); } }
+  </style>
+  <audio id="noel-bgm" src="audio/jingle-bells.mp3" loop preload="none"></audio>
+  <button type="button" id="noel-music-btn" class="noel-music-btn" aria-label="Toggle Christmas music" title="Music: Jingle Bells by Kevin MacLeod (CC BY)">
+    <span class="nm-icon" aria-hidden="true">🎵</span>
+    <span class="nm-play"><span class="lang-lo">ເປີດເພງ Noel</span><span class="lang-en">Play Jingle Bells</span><span class="lang-vi">Bật nhạc Noel</span></span>
+    <span class="nm-stop"><span class="lang-lo">ປິດເພງ</span><span class="lang-en">Mute Music</span><span class="lang-vi">Tắt nhạc</span></span>
+  </button>
+  <script>
+    (function () {
+      var audio = document.getElementById("noel-bgm");
+      var btn = document.getElementById("noel-music-btn");
+      if (!audio || !btn) return;
+      audio.volume = 0.38;
+      var mutedKey = "lhr_noel_muted";
+      function syncUI() {
+        var playing = !audio.paused;
+        btn.classList.toggle("is-playing", playing);
+        btn.querySelector(".nm-icon").textContent = playing ? "🔊" : "🎵";
+      }
+      function tryPlay() {
+        if (sessionStorage.getItem(mutedKey) === "1") return;
+        var p = audio.play();
+        if (p && typeof p.then === "function") {
+          p.then(syncUI).catch(function () { syncUI(); });
+        }
+      }
+      btn.addEventListener("click", function (e) {
+        e.stopPropagation();
+        if (audio.paused) {
+          sessionStorage.removeItem(mutedKey);
+          audio.play().then(syncUI).catch(syncUI);
+        } else {
+          sessionStorage.setItem(mutedKey, "1");
+          audio.pause();
+          syncUI();
+        }
+      });
+      // Pause background Jingle Bells if visitor plays the promo video (which already has Jingle Bells)
+      var promoVideo = document.getElementById("noel-promo-video");
+      if (promoVideo) {
+        promoVideo.addEventListener("play", function () {
+          if (!audio.paused) {
+            audio.pause();
+            syncUI();
+          }
+        });
+      }
+      // Try autoplay; if blocked by mobile browser, start gently on first tap
+      tryPlay();
+      function onFirstTouch() {
+        if (audio.paused && sessionStorage.getItem(mutedKey) !== "1") {
+          tryPlay();
+        }
+        document.removeEventListener("pointerdown", onFirstTouch);
+      }
+      document.addEventListener("pointerdown", onFirstTouch, { once: true });
+    })();
+  </script>
 </body>
 </html>
