@@ -1,0 +1,8 @@
+User-agent: *
+Allow: /
+Disallow: /bep.html
+Disallow: /dac-san.html
+Disallow: /in-qr-ban.html
+Disallow: /gio-hang.html
+
+Sitemap: https://laohomelyrestaurant.github.io/lao-homely-website/sitemap.xml
