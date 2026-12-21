@@ -2,95 +2,16 @@
   var CFG_KEY = "homely_pos_config_v1";
   var LANG_KEY = "homely_pos_lang";
   var DEFAULT_CFG = { pin: "1234", qrDataUrl: "" };
-  var TABLES = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 0]; // 0 = Mang ve
+  var TABLES = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 0]; // 0 = Takeaway
 
   var I18N = {
-    vi: {
-      pinTitle: "Thu ngân POS",
-      pinPlaceholder: "Nhập mã PIN (mặc định 1234)",
-      pinBtn: "Mở quầy thu ngân",
-      pinErr: "Sai mã PIN, vui lòng thử lại.",
-      brandTitle: "POS Thu ngân - Lao Homely",
-      statusOnline: "Đã kết nối trực tuyến",
-      statusErr: "Lỗi kết nối Firebase: ",
-      tabTables: "Thu ngân & Bàn",
-      tabDash: "Doanh thu & Lịch sử",
-      tabSettings: "Cài đặt",
-      openKitchen: "Mở Bảng bếp",
-      tablesHeading: "Sơ đồ bàn (1 đến 10 & Mang về)",
-      activeTables: "bàn đang mở",
-      selectTablePrompt: "Chọn một bàn để xem hóa đơn",
-      btnAddDish: "+ Thêm món (POS)",
-      emptyTableHint: "Bấm vào một bàn bên trái để xem các món khách đã gọi, gọi thêm món, in hóa đơn hoặc thu tiền.",
-      tableEmptyDetail: "hiện chưa có đơn chưa thanh toán. Bấm '+ Thêm món (POS)' để tạo đơn mới.",
-      billFor: "Hóa đơn:",
-      tableName: "Bàn",
-      takeaway: "Mang về",
-      emptySlot: "Trống",
-      turns: "lượt",
-      unitDish: "món",
-      colDish: "Món ăn",
-      colQty: "SL",
-      colPrice: "Đơn giá",
-      colAmount: "Thành tiền",
-      colRev: "Doanh thu",
-      colBillNo: "Mã Bill",
-      colTime: "Thời gian",
-      colTable: "Bàn",
-      colPayMethod: "Thanh toán",
-      colTotal: "Tổng tiền",
-      totalLabel: "Tổng cộng",
-      btnPrint: "In Bill 80mm",
-      btnPayCash: "Thu Tiền mặt",
-      btnPayQr: "Thu Chuyển khoản QR",
-      payCashLabel: "Tiền mặt",
-      payQrLabel: "Chuyển khoản QR",
-      unpaidLabel: "Tạm tính (Chưa thanh toán)",
-      confirmPay: "Xác nhận đã thu {amount} ({method}) cho {table}?",
-      savedRevenue: "Đã thu tiền và lưu vào Báo cáo Doanh thu ({billNo}).",
-      rangeToday: "Hôm nay",
-      range7d: "7 ngày qua",
-      rangeMonth: "Tháng này",
-      rangeAll: "Tất cả",
-      btnExportCsv: "Xuất Excel (CSV)",
-      kpiRev: "Tổng doanh thu",
-      kpiBills: "Số hóa đơn đã thu",
-      kpiPayMix: "Tỷ lệ Tiền mặt / QR",
-      kpiAvg: "Bình quân / hóa đơn",
-      topDishesTitle: "Top 10 món bán chạy",
-      historyTitle: "Lịch sử hóa đơn đã thu",
-      btnReprint: "In lại",
-      settingsTitle: "Cài đặt Quầy Thu ngân (lưu trên thiết bị này)",
-      lblPin: "Mã PIN đăng nhập Thu ngân:",
-      lblQr: "Đổi ảnh mã QR thanh toán in trên hóa đơn (mặc định đang dùng ảnh QR VietinBank đã tải lên):",
-      btnSaveCfg: "Lưu cài đặt",
-      cfgSaved: "Đã lưu cài đặt thành công.",
-      modalAddFor: "Thêm món cho",
-      searchPlaceholder: "Tìm nhanh tên món (Việt, Lào, Anh)...",
-      loadingMenu: "Đang tải thực đơn...",
-      menuReady: "món sẵn sàng",
-      menuErr: "Không tải được menu.html",
-      btnAddOne: "+ Thêm",
-      draftHeading: "Món đang chọn",
-      draftSubtotal: "Tạm tính",
-      btnSendKitchen: "Gửi đơn xuống bếp",
-      rcTitle: "NHÀ HÀNG LAO HOMELY",
-      rcSub: "HÓA ĐƠN THANH TOÁN / ໃບບິນ",
-      rcCode: "Mã",
-      rcDate: "Ngày",
-      rcPay: "Thanh toán",
-      rcDish: "Món",
-      rcQty: "SL",
-      rcAmt: "Tiền",
-      rcTotal: "TỔNG CỘNG",
-      rcThanks: "Cảm ơn Quý khách / ຂອບໃຈ!"
-    },
     lo: {
       pinTitle: "ຄິດໄລ່ເງິນ POS",
       pinPlaceholder: "ປ້ອນລະຫັດ PIN (ຄ່າເລີ່ມຕົ້ນ 1234)",
       pinBtn: "ເປີດໜ້າຄິດໄລ່ເງິນ",
       pinErr: "ລະຫັດ PIN ບໍ່ຖືກຕ້ອງ, ກະລຸນາລອງໃໝ່.",
       brandTitle: "POS ຄິດໄລ່ເງິນ - Lao Homely",
+      statusConnecting: "ກຳລັງເຊື່ອມຕໍ່...",
       statusOnline: "ເຊື່ອມຕໍ່ອອນລາຍແລ້ວ",
       statusErr: "ຜິດພາດການເຊື່ອມຕໍ່ Firebase: ",
       tabTables: "ຄິດໄລ່ເງິນ & ໂຕະ",
@@ -146,7 +67,7 @@
       btnSaveCfg: "ບັນທຶກການຕັ້ງຄ່າ",
       cfgSaved: "ບັນທຶກການຕັ້ງຄ່າສຳເລັດແລ້ວ.",
       modalAddFor: "ເພີ່ມເມນູສຳລັບ",
-      searchPlaceholder: "ຄົ້ນຫາຊື່ອາຫານ (ລາວ, ຫວຽດ, ອັງກິດ)...",
+      searchPlaceholder: "ຄົ້ນຫາຊື່ອາຫານ (ລາວ, ອັງກິດ)...",
       loadingMenu: "ກຳລັງໂຫຼດເມນູ...",
       menuReady: "ເມນູພ້ອມໃຊ້",
       menuErr: "ບໍ່ສາມາດໂຫຼດ menu.html",
@@ -155,7 +76,7 @@
       draftSubtotal: "ລວມຊົ່ວຄາວ",
       btnSendKitchen: "ສົ່ງອໍເດີໄປຄົວ",
       rcTitle: "ຮ້ານອາຫານ LAO HOMELY",
-      rcSub: "ໃບບິນຊຳລະເງິນ / HÓA ĐƠN",
+      rcSub: "ໃບບິນຊຳລະເງິນ / RECEIPT",
       rcCode: "ເລກທີ",
       rcDate: "ວັນທີ",
       rcPay: "ຊຳລະ",
@@ -163,14 +84,95 @@
       rcQty: "ຈນ",
       rcAmt: "ເງິນ",
       rcTotal: "ລວມທັງໝົດ",
-      rcThanks: "ຂອບໃຈທີ່ໃຊ້ບໍລິການ / Cảm ơn!"
+      rcThanks: "ຂອບໃຈທີ່ໃຊ້ບໍລິການ / Thank you!"
+    },
+    en: {
+      pinTitle: "POS Cashier",
+      pinPlaceholder: "Enter PIN (default 1234)",
+      pinBtn: "Open Cashier",
+      pinErr: "Incorrect PIN, please try again.",
+      brandTitle: "POS Cashier - Lao Homely",
+      statusConnecting: "Connecting...",
+      statusOnline: "Connected online",
+      statusErr: "Firebase connection error: ",
+      tabTables: "Cashier & Tables",
+      tabDash: "Revenue & History",
+      tabSettings: "Settings",
+      openKitchen: "Open Kitchen",
+      tablesHeading: "Tables (1 to 10 & Takeaway)",
+      activeTables: "open tables",
+      selectTablePrompt: "Select a table to view bill",
+      btnAddDish: "+ Add Item (POS)",
+      emptyTableHint: "Click a table on the left to view ordered items, add more items, print bill, or collect payment.",
+      tableEmptyDetail: "has no unpaid orders yet. Click '+ Add Item (POS)' to create a new order.",
+      billFor: "Bill:",
+      tableName: "Table",
+      takeaway: "Takeaway",
+      emptySlot: "Empty",
+      turns: "orders",
+      unitDish: "items",
+      colDish: "Item",
+      colQty: "Qty",
+      colPrice: "Price",
+      colAmount: "Amount",
+      colRev: "Revenue",
+      colBillNo: "Bill No",
+      colTime: "Time",
+      colTable: "Table",
+      colPayMethod: "Payment",
+      colTotal: "Total",
+      totalLabel: "Total",
+      btnPrint: "Print 80mm Bill",
+      btnPayCash: "Pay Cash",
+      btnPayQr: "Pay QR Transfer",
+      payCashLabel: "Cash",
+      payQrLabel: "QR Transfer",
+      unpaidLabel: "Draft Bill (Unpaid)",
+      confirmPay: "Confirm payment of {amount} ({method}) for {table}?",
+      savedRevenue: "Payment recorded in Revenue Report ({billNo}).",
+      rangeToday: "Today",
+      range7d: "Last 7 days",
+      rangeMonth: "This month",
+      rangeAll: "All time",
+      btnExportCsv: "Export Excel (CSV)",
+      kpiRev: "Total Revenue",
+      kpiBills: "Paid Bills",
+      kpiPayMix: "Cash / QR Ratio",
+      kpiAvg: "Average / Bill",
+      topDishesTitle: "Top 10 Best Sellers",
+      historyTitle: "Paid Bills History",
+      btnReprint: "Reprint",
+      settingsTitle: "Cashier Settings (saved on this device)",
+      lblPin: "Cashier Login PIN:",
+      lblQr: "Change payment QR image on receipt (default: uploaded VietinBank QR):",
+      btnSaveCfg: "Save Settings",
+      cfgSaved: "Settings saved successfully.",
+      modalAddFor: "Add items for",
+      searchPlaceholder: "Search menu (Lao, English)...",
+      loadingMenu: "Loading menu...",
+      menuReady: "items ready",
+      menuErr: "Could not load menu.html",
+      btnAddOne: "+ Add",
+      draftHeading: "Selected Items",
+      draftSubtotal: "Subtotal",
+      btnSendKitchen: "Send to Kitchen",
+      rcTitle: "LAO HOMELY RESTAURANT",
+      rcSub: "RECEIPT / ໃບບິນຊຳລະເງິນ",
+      rcCode: "Bill No",
+      rcDate: "Date",
+      rcPay: "Payment",
+      rcDish: "Item",
+      rcQty: "Qty",
+      rcAmt: "Amount",
+      rcTotal: "TOTAL",
+      rcThanks: "Thank you / ຂອບໃຈ!"
     }
   };
 
-  var currentLang = "vi";
+  var currentLang = "lo";
   try {
     var savedLang = localStorage.getItem(LANG_KEY);
-    if (savedLang === "lo" || savedLang === "vi") currentLang = savedLang;
+    if (savedLang === "lo" || savedLang === "en") currentLang = savedLang;
   } catch (e) {}
 
   var ordersRef = null;
@@ -182,19 +184,19 @@
   var isConnected = false;
 
   function tr(key) {
-    return (I18N[currentLang] && I18N[currentLang][key]) || I18N.vi[key] || key;
+    return (I18N[currentLang] && I18N[currentLang][key]) || I18N.en[key] || key;
   }
 
   function dishDisplay(it) {
     if (currentLang === "lo") {
       return {
         main: it.nameLo || it.nameEn || it.nameVi || "ອາຫານ",
-        sub: it.nameVi && it.nameVi !== it.nameLo ? it.nameVi : ""
+        sub: it.nameEn && it.nameEn !== it.nameLo ? it.nameEn : ""
       };
     }
     return {
-      main: it.nameVi || it.nameEn || it.nameLo || "Món",
-      sub: it.nameLo && it.nameLo !== it.nameVi ? it.nameLo : ""
+      main: it.nameEn || it.nameLo || it.nameVi || "Dish",
+      sub: it.nameLo && it.nameLo !== it.nameEn ? it.nameLo : ""
     };
   }
 
@@ -205,7 +207,7 @@
   }
 
   function applyLanguage(lang) {
-    currentLang = (lang === "lo") ? "lo" : "vi";
+    currentLang = (lang === "en") ? "en" : "lo";
     try { localStorage.setItem(LANG_KEY, currentLang); } catch (e) {}
     document.documentElement.lang = currentLang;
 
@@ -233,6 +235,8 @@
       if (selectedTable !== null) {
         document.getElementById("modal-table-label").textContent = tr("modalAddFor") + " " + tableLabel(selectedTable);
       }
+    } else {
+      document.getElementById("pos-status").textContent = tr("statusConnecting");
     }
   }
 
@@ -288,20 +292,26 @@
             if (sel) {
               Array.prototype.forEach.call(sel.options, function (opt, idx) {
                 var p = parseInt(opt.value, 10) || 0;
-                var vl = opt.getAttribute("data-label-vi") || opt.getAttribute("data-label-en") || opt.textContent;
-                var vlo = opt.getAttribute("data-label-lo") || opt.getAttribute("data-label-en") || opt.textContent;
+                var ven = opt.getAttribute("data-label-en") || opt.textContent || "";
+                var vlo = opt.getAttribute("data-label-lo") || ven;
                 list.push({
                   id: id + "_v" + idx,
                   unitPrice: p,
                   nameLo: (nameLo || nameEn || nameVi) + (vlo ? " (" + vlo + ")" : ""),
-                  nameEn: nameEn + (opt.getAttribute("data-label-en") ? " (" + opt.getAttribute("data-label-en") + ")" : ""),
-                  nameVi: (nameVi || nameEn || nameLo) + (vl ? " (" + vl + ")" : "")
+                  nameEn: (nameEn || nameLo || nameVi) + (ven ? " (" + ven + ")" : ""),
+                  nameVi: nameVi || nameEn || nameLo
                 });
               });
             }
           } else {
             var price = parseInt(el.getAttribute("data-price"), 10) || 0;
-            list.push({ id: id, unitPrice: price, nameLo: nameLo || nameEn || nameVi, nameEn: nameEn, nameVi: nameVi || nameEn || nameLo });
+            list.push({
+              id: id,
+              unitPrice: price,
+              nameLo: nameLo || nameEn || nameVi,
+              nameEn: nameEn || nameLo || nameVi,
+              nameVi: nameVi || nameEn || nameLo
+            });
           }
         });
         menuCatalog = list;
@@ -330,12 +340,12 @@
     var out = [];
     orderPairs.forEach(function (p) {
       (p.order.items || []).forEach(function (it) {
-        var nameVi = it.nameVi || it.nameEn || it.nameLo || "Món";
-        var key = (it.id || nameVi) + "|" + (it.unitPrice || 0);
+        var fallbackName = it.nameEn || it.nameLo || it.nameVi || "Dish";
+        var key = (it.id || fallbackName) + "|" + (it.unitPrice || 0);
         if (!map[key]) {
           map[key] = {
             id: it.id || key,
-            nameVi: nameVi,
+            nameVi: it.nameVi || "",
             nameLo: it.nameLo || "",
             nameEn: it.nameEn || "",
             unitPrice: Number(it.unitPrice || 0),
@@ -471,7 +481,7 @@
     var now = Date.now();
     var d = new Date(now);
     var billNo = "HD" + String(d.getFullYear()).slice(-2) + pad2(d.getMonth() + 1) + pad2(d.getDate()) + "-" + pad2(d.getHours()) + pad2(d.getMinutes()) + pad2(d.getSeconds());
-    var storedMethod = (methodCode === "qr") ? "Chuyển khoản QR" : "Tiền mặt";
+    var storedMethod = (methodCode === "qr") ? "QR" : "Cash";
     var updates = {};
     pairs.forEach(function (p) {
       updates[p.key + "/paidAt"] = now;
@@ -495,7 +505,7 @@
     var kw = (q || "").trim().toLowerCase();
     box.innerHTML = "";
     menuCatalog.forEach(function (item) {
-      var hay = (item.nameVi + " " + item.nameLo + " " + item.nameEn).toLowerCase();
+      var hay = (item.nameLo + " " + item.nameEn).toLowerCase();
       if (kw && hay.indexOf(kw) === -1) return;
       var dn = dishDisplay(item);
       var card = document.createElement("div");
@@ -571,7 +581,7 @@
       if (!o || !o.paidAt || o.paidAt < startTs) return;
       var bno = o.billNo || ("OLD-" + k.slice(-5).toUpperCase());
       if (!billsMap[bno]) {
-        billsMap[bno] = { billNo: bno, paidAt: o.paidAt, table: o.table || 0, payMethod: o.payMethod || "Tiền mặt", total: 0, pairs: [] };
+        billsMap[bno] = { billNo: bno, paidAt: o.paidAt, table: o.table || 0, payMethod: o.payMethod || "Cash", total: 0, pairs: [] };
       }
       billsMap[bno].total += Number(o.total || 0);
       billsMap[bno].pairs.push({ key: k, order: o });
@@ -593,7 +603,7 @@
       else cashRev += b.total;
       b.items.forEach(function (it) {
         var dn = dishDisplay(it);
-        var key = it.id || it.nameVi;
+        var key = it.id || it.nameEn || it.nameLo;
         if (!dishStats[key]) dishStats[key] = { name: dn.main, qty: 0, rev: 0 };
         dishStats[key].qty += it.qty;
         dishStats[key].rev += it.qty * it.unitPrice;
@@ -637,7 +647,7 @@
 
   function exportCsv() {
     var bills = getPaidBills(currentRange);
-    var lines = [["MaBill", "ThoiGian", "Ban", "HinhThucThanhToan", "TongTien_LAK", "ChiTietMon"].join(",")];
+    var lines = [["BillNo", "Time", "Table", "PaymentMethod", "Total_LAK", "Items"].join(",")];
     bills.forEach(function (b) {
       var desc = b.items.map(function (i) { return dishDisplay(i).main + " x" + i.qty; }).join("; ");
       lines.push([b.billNo, fmtDateTime(b.paidAt), tableLabel(b.table), payMethodDisplay(b.payMethod), b.total, desc].map(function (v) {
@@ -647,7 +657,7 @@
     var blob = new Blob(["\uFEFF" + lines.join("\r\n")], { type: "text/csv;charset=utf-8;" });
     var a = document.createElement("a");
     a.href = URL.createObjectURL(blob);
-    a.download = "Doanh_thu_LaoHomely_" + currentRange + ".csv";
+    a.download = "LaoHomely_Revenue_" + currentRange + ".csv";
     a.click();
   }
 
@@ -703,7 +713,7 @@
       if (!pairs.length) return;
       var items = mergeItems(pairs);
       var total = items.reduce(function (s, it) { return s + it.qty * it.unitPrice; }, 0);
-      buildAndPrintReceipt({ billNo: "TAM-TINH", table: selectedTable, time: Date.now(), payMethod: tr("unpaidLabel"), total: total, items: items });
+      buildAndPrintReceipt({ billNo: "DRAFT", table: selectedTable, time: Date.now(), payMethod: tr("unpaidLabel"), total: total, items: items });
     });
     document.getElementById("btn-pay-cash").addEventListener("click", function () { payCurrentTable("cash"); });
     document.getElementById("btn-pay-qr").addEventListener("click", function () { payCurrentTable("qr"); });
