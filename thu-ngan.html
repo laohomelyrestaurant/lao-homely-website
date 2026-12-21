@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Thu ngân POS - Nhà Hàng Lao Homely</title>
+<link rel="stylesheet" href="css/thu-ngan.css?v=20261221">
+</head>
+<body>
+  <!-- Man hinh khoa PIN -->
+  <div id="pin-overlay" class="pin-overlay">
+    <div class="pin-box">
+      <h2>Thu ngân POS</h2>
+      <p>Nhà Hàng Lao Homely</p>
+      <input type="password" id="pin-input" maxlength="8" inputmode="numeric" placeholder="Nhập mã PIN (mặc định 1234)">
+      <button type="button" id="pin-submit" class="btn btn-primary">Mở quầy thu ngân</button>
+      <div id="pin-err" class="pin-err" hidden>Sai mã PIN, vui lòng thử lại.</div>
+    </div>
+  </div>
+
+  <!-- Giao dien chinh (an khi in) -->
+  <div id="app-shell" class="no-print" hidden>
+    <header class="pos-header">
+      <div class="pos-brand">
+        <h1>POS Thu ngân - Lao Homely</h1>
+        <span id="pos-status" class="status-badge">Đang kết nối Firebase...</span>
+      </div>
+      <nav class="pos-tabs">
+        <button type="button" class="tab-btn active" data-tab="tables">Thu ngân &amp; Bàn</button>
+        <button type="button" class="tab-btn" data-tab="dashboard">Doanh thu &amp; Lịch sử</button>
+        <button type="button" class="tab-btn" data-tab="settings">Cài đặt</button>
+        <a href="bep.html" target="_blank" class="tab-link">Mở Bảng bếp</a>
+      </nav>
+    </header>
+
+    <!-- TAB 1: THU NGAN & BAN -->
+    <main id="tab-tables" class="tab-panel active">
+      <div class="pos-layout">
+        <section class="tables-col">
+          <div class="section-head">
+            <h2>Sơ đồ bàn (1 đến 10 &amp; Mang về)</h2>
+            <span id="active-tables-count" class="muted">0 bàn đang mở</span>
+          </div>
+          <div id="tables-grid" class="tables-grid"></div>
+        </section>
+
+        <section class="bill-col">
+          <div class="section-head">
+            <h2 id="selected-table-title">Chọn một bàn để xem hóa đơn</h2>
+            <button type="button" id="btn-open-pos-menu" class="btn btn-accent" disabled>+ Thêm món (POS)</button>
+          </div>
+
+          <div id="table-detail-empty" class="empty-box">
+            Bấm vào một bàn bên trái để xem các món khách đã gọi, gọi thêm món, in hóa đơn hoặc thu tiền.
+          </div>
+
+          <div id="table-detail-body" hidden>
+            <div class="order-items-wrap">
+              <table class="pos-table">
+                <thead>
+                  <tr>
+                    <th>Món ăn</th>
+                    <th class="num">SL</th>
+                    <th class="num">Đơn giá</th>
+                    <th class="num">Thành tiền</th>
+                  </tr>
+                </thead>
+                <tbody id="table-items-tbody"></tbody>
+              </table>
+            </div>
+
+            <div class="bill-summary">
+              <div class="sum-row">
+                <span>Tổng cộng (<span id="bill-qty-total">0</span> món):</span>
+                <strong id="bill-grand-total" class="grand-total">0 Lak</strong>
+              </div>
+              <div class="action-bar">
+                <button type="button" id="btn-print-bill" class="btn btn-dark">In Bill 80mm</button>
+                <button type="button" id="btn-pay-cash" class="btn btn-success">Thu Tiền mặt</button>
+                <button type="button" id="btn-pay-qr" class="btn btn-primary">Thu Chuyển khoản QR</button>
+              </div>
+              <div id="sync-note" class="sync-note"></div>
+            </div>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <!-- TAB 2: DOANH THU & LICH SU -->
+    <main id="tab-dashboard" class="tab-panel">
+      <div class="dash-toolbar">
+        <div class="filter-group">
+          <button type="button" class="filter-btn active" data-range="today">Hôm nay</button>
+          <button type="button" class="filter-btn" data-range="7days">7 ngày qua</button>
+          <button type="button" class="filter-btn" data-range="month">Tháng này</button>
+          <button type="button" class="filter-btn" data-range="all">Tất cả</button>
+        </div>
+        <button type="button" id="btn-export-csv" class="btn btn-dark">Xuất Excel (CSV)</button>
+      </div>
+
+      <div class="kpi-grid">
+        <div class="kpi-card">
+          <div class="kpi-label">Tổng doanh thu</div>
+          <div id="kpi-revenue" class="kpi-val">0 Lak</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Số hóa đơn đã thu</div>
+          <div id="kpi-bills" class="kpi-val">0</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Tỷ lệ Tiền mặt / QR</div>
+          <div id="kpi-paymix" class="kpi-val">0% / 0%</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Bình quân / hóa đơn</div>
+          <div id="kpi-avg" class="kpi-val">0 Lak</div>
+        </div>
+      </div>
+
+      <div class="dash-grid">
+        <section class="card">
+          <h3>Top 10 món bán chạy</h3>
+          <table class="pos-table">
+            <thead>
+              <tr><th>Món</th><th class="num">SL</th><th class="num">Doanh thu</th></tr>
+            </thead>
+            <tbody id="top-dishes-tbody"></tbody>
+          </table>
+        </section>
+
+        <section class="card">
+          <h3>Lịch sử hóa đơn đã thu</h3>
+          <div class="history-wrap">
+            <table class="pos-table">
+              <thead>
+                <tr><th>Mã Bill</th><th>Thời gian</th><th>Bàn</th><th>Thanh toán</th><th class="num">Tổng tiền</th><th></th></tr>
+              </thead>
+              <tbody id="history-tbody"></tbody>
+            </table>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <!-- TAB 3: CAI DAT -->
+    <main id="tab-settings" class="tab-panel">
+      <div class="settings-card card">
+        <h3>Cài đặt Quầy Thu ngân (lưu trên thiết bị này)</h3>
+        <div class="form-group">
+          <label for="cfg-pin">Mã PIN đăng nhập Thu ngân:</label>
+          <input type="text" id="cfg-pin" maxlength="8" placeholder="1234">
+        </div>
+        <div class="form-group">
+          <label for="cfg-gas-url">URL Web App Google Apps Script (để tự động ghi doanh thu sang Google Sheets):</label>
+          <input type="url" id="cfg-gas-url" placeholder="https://script.google.com/macros/s/.../exec">
+          <small class="muted">Để trống nếu chỉ lưu trên Firebase. Dán file pos_sync_sheets.gs vào Google Sheets để lấy URL này.</small>
+        </div>
+        <div class="form-group">
+          <label for="cfg-gas-secret">Mã bảo mật nội bộ (khớp với SECRET_TOKEN trong pos_sync_sheets.gs):</label>
+          <input type="text" id="cfg-gas-secret" placeholder="HOMELY2026">
+        </div>
+        <div class="form-group">
+          <label for="cfg-qr-file">Ảnh mã QR thanh toán in trên hóa đơn (LAOQR / BCEL OnePay):</label>
+          <input type="file" id="cfg-qr-file" accept="image/*">
+          <small class="muted">Hoặc chép sẵn ảnh vào thư mục <code>images/qr/qr-thanh-toan.jpg</code>.</small>
+          <div id="cfg-qr-preview" class="qr-preview"></div>
+        </div>
+        <div class="action-bar">
+          <button type="button" id="btn-save-settings" class="btn btn-primary">Lưu cài đặt</button>
+          <button type="button" id="btn-test-sheets" class="btn btn-accent">Gửi thử 1 dòng sang Google Sheets</button>
+        </div>
+        <div id="settings-msg" class="sync-note"></div>
+      </div>
+    </main>
+  </div>
+
+  <!-- Modal goi them mon (POS 1 cham) -->
+  <div id="pos-menu-modal" class="modal no-print" hidden>
+    <div class="modal-box">
+      <div class="modal-head">
+        <h3 id="modal-table-label">Thêm món cho Bàn</h3>
+        <button type="button" id="btn-close-modal" class="btn-close">&times;</button>
+      </div>
+      <div class="modal-search">
+        <input type="search" id="menu-search-input" placeholder="Tìm nhanh tên món (Việt, Lào, Anh)...">
+        <span id="menu-load-status" class="muted"></span>
+      </div>
+      <div class="modal-body">
+        <div id="menu-catalog-list" class="catalog-list"></div>
+        <div class="modal-cart">
+          <h4>Món đang chọn (<span id="draft-count">0</span>)</h4>
+          <ul id="draft-list" class="draft-list"></ul>
+          <div class="draft-total">Tạm tính: <strong id="draft-total-val">0 Lak</strong></div>
+          <button type="button" id="btn-submit-pos-order" class="btn btn-success" disabled>Gửi đơn xuống bếp</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Khung in hoa don nhiet 80mm (chi hien khi in) -->
+  <div id="print-receipt" class="print-only"></div>
+
+  <script src="https://www.gstatic.com/firebasejs/10.13.0/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.13.0/firebase-database-compat.js"></script>
+  <script>window.HOMELY_FIREBASE_CONFIG = {"apiKey": "AIzaSyBNP5hFGXQgzSRzK5u-qhQEQXC5u6DoFBw", "authDomain": "lao-homely-orders.firebaseapp.com", "databaseURL": "https://lao-homely-orders-default-rtdb.firebaseio.com", "projectId": "lao-homely-orders", "storageBucket": "lao-homely-orders.firebasestorage.app", "messagingSenderId": "468038291835", "appId": "1:468038291835:web:5c70d162882a3a05a8edde"};</script>
+  <script src="js/thu-ngan.js?v=20261221"></script>
+</body>
+</html>

@@ -118,7 +118,7 @@
       var done = [];
       Object.keys(val).forEach(function (key) {
         var order = val[key];
-        if (order.status === "xong") done.push([key, order]);
+        if (order.status === "xong") { if (!order.kitchenHidden) done.push([key, order]); }
         else if ((order.createdAt || 0) > Date.now() - MAX_AGE) pending.push([key, order]); // don cu hon 24 gio: an, khong xoa
       });
       pending.sort(function (a, b) { return (a[1].createdAt || 0) - (b[1].createdAt || 0); });
@@ -154,7 +154,7 @@
           var val = snapshot.val() || {};
           var updates = {};
           Object.keys(val).forEach(function (key) {
-            if (val[key].status === "xong") updates[key] = null;
+            if (val[key].status === "xong" && !val[key].kitchenHidden) updates[key + "/kitchenHidden"] = true;
           });
           ordersRef.update(updates);
         });
