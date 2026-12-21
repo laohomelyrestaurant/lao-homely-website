@@ -1,6 +1,6 @@
 (function () {
   var CFG_KEY = "homely_pos_config_v1";
-  var DEFAULT_CFG = { pin: "1234", gasUrl: "", gasSecret: "HOMELY2026", qrDataUrl: "" };
+  var DEFAULT_CFG = { pin: "1234", qrDataUrl: "" };
   var TABLES = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 0]; // 0 = Mang ve
 
   var ordersRef = null;
@@ -273,14 +273,8 @@
     });
 
     ordersRef.update(updates).then(function () {
-      syncBillToGoogleSheets({
-        billNo: billNo,
-        time: fmtDateTime(now),
-        table: tableLabel(selectedTable),
-        payMethod: methodLabel,
-        total: total,
-        items: items
-      }, "sync-note");
+      var note = document.getElementById("sync-note");
+      if (note) note.textContent = "Đã thu tiền và lưu vào Báo cáo Doanh thu (" + billNo + ").";
     });
   }
 
@@ -509,10 +503,10 @@
 
     // Settings
     document.getElementById("cfg-pin").value = cfg.pin;
-    document.getElementById("cfg-gas-url").value = cfg.gasUrl;
-    document.getElementById("cfg-gas-secret").value = cfg.gasSecret;
     if (cfg.qrDataUrl) {
       document.getElementById("cfg-qr-preview").innerHTML = '<img src="' + cfg.qrDataUrl + '" alt="QR">';
+    } else {
+      document.getElementById("cfg-qr-preview").innerHTML = '<img src="images/qr/qr-thanh-toan.jpg" alt="QR VietinBank">';
     }
     document.getElementById("cfg-qr-file").addEventListener("change", function (e) {
       var f = e.target.files && e.target.files[0];
@@ -529,20 +523,8 @@
     document.getElementById("btn-save-settings").addEventListener("click", function () {
       var c = loadCfg();
       c.pin = document.getElementById("cfg-pin").value.trim() || "1234";
-      c.gasUrl = document.getElementById("cfg-gas-url").value.trim();
-      c.gasSecret = document.getElementById("cfg-gas-secret").value.trim() || "HOMELY2026";
       saveCfg(c);
-      document.getElementById("settings-msg").textContent = "Đã lưu cài đặt trên thiết bị này.";
-    });
-    document.getElementById("btn-test-sheets").addEventListener("click", function () {
-      syncBillToGoogleSheets({
-        billNo: "TEST-" + Date.now().toString().slice(-4),
-        time: fmtDateTime(Date.now()),
-        table: "Bàn thử nghiệm",
-        payMethod: "Chuyển khoản QR",
-        total: 100000,
-        items: [{ nameVi: "Món thử nghiệm", qty: 1, unitPrice: 100000 }]
-      }, "settings-msg");
+      document.getElementById("settings-msg").textContent = "Đã lưu cài đặt thành công.";
     });
 
     function startApp() {

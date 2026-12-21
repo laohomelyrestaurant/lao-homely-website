@@ -151,23 +151,12 @@
           <input type="text" id="cfg-pin" maxlength="8" placeholder="1234">
         </div>
         <div class="form-group">
-          <label for="cfg-gas-url">URL Web App Google Apps Script (để tự động ghi doanh thu sang Google Sheets):</label>
-          <input type="url" id="cfg-gas-url" placeholder="https://script.google.com/macros/s/.../exec">
-          <small class="muted">Để trống nếu chỉ lưu trên Firebase. Dán file pos_sync_sheets.gs vào Google Sheets để lấy URL này.</small>
-        </div>
-        <div class="form-group">
-          <label for="cfg-gas-secret">Mã bảo mật nội bộ (khớp với SECRET_TOKEN trong pos_sync_sheets.gs):</label>
-          <input type="text" id="cfg-gas-secret" placeholder="HOMELY2026">
-        </div>
-        <div class="form-group">
-          <label for="cfg-qr-file">Ảnh mã QR thanh toán in trên hóa đơn (LAOQR / BCEL OnePay):</label>
+          <label for="cfg-qr-file">Đổi ảnh mã QR thanh toán in trên hóa đơn (mặc định đang dùng ảnh QR VietinBank đã tải lên):</label>
           <input type="file" id="cfg-qr-file" accept="image/*">
-          <small class="muted">Hoặc chép sẵn ảnh vào thư mục <code>images/qr/qr-thanh-toan.jpg</code>.</small>
           <div id="cfg-qr-preview" class="qr-preview"></div>
         </div>
         <div class="action-bar">
           <button type="button" id="btn-save-settings" class="btn btn-primary">Lưu cài đặt</button>
-          <button type="button" id="btn-test-sheets" class="btn btn-accent">Gửi thử 1 dòng sang Google Sheets</button>
         </div>
         <div id="settings-msg" class="sync-note"></div>
       </div>
