@@ -1,26 +1,32 @@
 <!DOCTYPE html>
-<html lang="vi">
+<html lang="lo">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Bang bep - Nhà Hàng Lao Homely</title>
-<link rel="stylesheet" href="css/bep.css?v=20261125b">
+<title>Kitchen Board - Lao Homely Restaurant</title>
+<link rel="stylesheet" href="css/bep.css?v=20261221e">
 </head>
 <body>
   <header class="bep-header">
-    <h1>BANG BEP - Nhà Hàng Lao Homely</h1>
-    <button type="button" id="bep-start" class="bep-start">🔔 ກົດເປີດສຽງ / Bấm để bật chuông</button>
-    <div class="bep-status" id="bep-status">Dang ket noi...</div>
+    <h1 id="bep-title" data-i18n="headerTitle">ໜ້າຄົວ - ຮ້ານອາຫານ Lao Homely</h1>
+    <div class="bep-header-actions">
+      <button type="button" id="bep-start" class="bep-start">🔔 ກົດເປີດສຽງ</button>
+      <div class="bep-lang-switch">
+        <button type="button" class="bep-lang-btn" data-lang="lo">ລາວ</button>
+        <button type="button" class="bep-lang-btn" data-lang="en">EN</button>
+      </div>
+    </div>
+    <div class="bep-status" id="bep-status" data-i18n="statusConnecting">ກຳລັງເຊື່ອມຕໍ່...</div>
   </header>
   <main class="bep-main">
     <section class="bep-section">
-      <h2>DANG CHO XU LY (<span id="bep-pending-count">0</span>)</h2>
+      <h2><span data-i18n="pendingHeading">ກຳລັງລໍຖ້າດຳເນີນການ</span> (<span id="bep-pending-count">0</span>)</h2>
       <div id="bep-pending-list" class="bep-order-grid"></div>
-      <p id="bep-pending-empty" class="bep-empty-msg" hidden>Chua co don nao.</p>
+      <p id="bep-pending-empty" class="bep-empty-msg" data-i18n="pendingEmpty" hidden>ຍັງບໍ່ມີອໍເດີ.</p>
     </section>
     <section class="bep-section bep-done-section">
-      <h2>DA HOAN THANH (<span id="bep-done-count">0</span>)
-        <button type="button" id="bep-clear-done-btn" class="bep-clear-btn">Don dep don da xong</button>
+      <h2><span data-i18n="doneHeading">ສຳເລັດແລ້ວ</span> (<span id="bep-done-count">0</span>)
+        <button type="button" id="bep-clear-done-btn" class="bep-clear-btn" data-i18n="clearDoneBtn">ເຊື່ອງອໍເດີທີ່ສຳເລັດ</button>
       </h2>
       <div id="bep-done-list" class="bep-order-grid bep-done-grid"></div>
     </section>
@@ -28,6 +34,6 @@
   <script src="https://www.gstatic.com/firebasejs/10.13.0/firebase-app-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.13.0/firebase-database-compat.js"></script>
   <script>window.HOMELY_FIREBASE_CONFIG = {"apiKey": "AIzaSyBNP5hFGXQgzSRzK5u-qhQEQXC5u6DoFBw", "authDomain": "lao-homely-orders.firebaseapp.com", "databaseURL": "https://lao-homely-orders-default-rtdb.firebaseio.com", "projectId": "lao-homely-orders", "storageBucket": "lao-homely-orders.firebasestorage.app", "messagingSenderId": "468038291835", "appId": "1:468038291835:web:5c70d162882a3a05a8edde"};</script>
-  <script src="js/bep.js?v=20261125b"></script>
+  <script src="js/bep.js?v=20261221e"></script>
 </body>
 </html>
