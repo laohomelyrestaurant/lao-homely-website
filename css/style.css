@@ -524,3 +524,285 @@ body{background:linear-gradient(180deg,#fbf4e6 0%,#f3e6cc 100%);}
 .sp-live:hover{transform:translateY(-2px);}
 .sp-live b{padding:.6rem .8rem;border-radius:12px;color:#3a1f0c;font-size:.92rem;background:linear-gradient(180deg,#f4dc8b,#c9a227);box-shadow:inset 0 1px 0 rgba(255,255,255,.6),0 3px 0 #8f6d12;}
 @media (max-width:680px){#specials-grid{gap:.8rem;}#specials-grid .card{padding:.6rem;}#specials-grid .card h3{font-size:.95rem;}.sp-empty{min-height:190px;}.sp-ic svg{width:56px;height:56px;}.sp-empty p{font-size:.88rem;}}
+
+/* ===================================================================
+   GIAO DIEN v5 (2026-12-31): Taste Skill 2.6 + Vercel Web Design Guidelines
+   Tinh gon nut bam, phan cap da ngon ngu, chuan cham 44px & 16px mobile
+   =================================================================== */
+:root{
+  --gold:#c89b2b;
+  --gold-light:#ebd07c;
+  --gold-hover:#d9ae3e;
+  --brown-dark:#271408;
+  --brown:#432410;
+  --cream:#faf4e8;
+  --paper:#fffdf8;
+  --line:#e5d3a7;
+  --red:#9c2f1a;
+  --table-pill:#234c3e;
+  --shadow-soft:0 6px 20px rgba(39,20,8,.08);
+  --shadow-hover:0 12px 28px rgba(39,20,8,.14);
+}
+html{scroll-behavior:smooth;}
+body{
+  background:var(--cream);
+  font-size:16px;
+  -webkit-font-smoothing:antialiased;
+  text-rendering:optimizeLegibility;
+}
+h1,h2,h3,h4{text-wrap:balance;scroll-margin-top:88px;}
+p{text-wrap:pretty;}
+a,button,input,select,textarea,label.select-check{
+  touch-action:manipulation;
+  -webkit-tap-highlight-color:rgba(200,155,43,.18);
+}
+.price,.menu-item-price,.cart-total-row,.qty-input,
+.cart-table td:nth-child(2),.cart-table td:nth-child(4){
+  font-variant-numeric:tabular-nums;
+}
+
+/* --- Header tinh te, gon gang --- */
+.site-header{
+  background:rgba(39,20,8,.96);
+  backdrop-filter:blur(10px);
+  -webkit-backdrop-filter:blur(10px);
+  border-bottom:2px solid rgba(200,155,43,.55);
+  box-shadow:0 4px 16px rgba(24,10,3,.22);
+}
+.brand-mark{
+  box-shadow:0 2px 8px rgba(0,0,0,.22);
+  border:1.5px solid rgba(255,248,232,.75);
+}
+.main-nav a{
+  padding:.45rem .2rem;
+  transition:color .16s ease,border-color .16s ease;
+}
+.cart-link,.lang-switch button,.nav-toggle{
+  min-height:44px;
+  min-width:44px;
+  padding:0 .75rem;
+  border-radius:10px;
+  background:rgba(255,248,232,.07);
+  border:1px solid rgba(200,155,43,.5);
+  color:#f5e7c8;
+  box-shadow:none;
+  transition:background-color .16s ease,color .16s ease,border-color .16s ease,transform .12s ease;
+}
+.lang-switch button.active,.cart-link.active,.cart-link:hover,.lang-switch button:hover,.nav-toggle:hover{
+  background:var(--gold);
+  border-color:var(--gold-light);
+  color:#231105;
+  box-shadow:0 3px 10px rgba(200,155,43,.28);
+}
+
+/* --- Nut bam hien dai, phang co chieu sau (bo kieu bong cu) --- */
+.btn,.kc-btn,#copy-order-text-btn{
+  min-height:46px;
+  padding:.7rem 1.35rem;
+  border-radius:12px;
+  font-size:1rem;
+  font-weight:700;
+  letter-spacing:.01em;
+  box-shadow:0 4px 12px rgba(39,20,8,.14);
+  transition:background-color .16s ease,border-color .16s ease,color .16s ease,transform .14s ease,box-shadow .16s ease;
+}
+.btn-primary,.kc-wa .kc-btn{
+  background:var(--gold);
+  color:#231105;
+  border:1px solid #b88c1e;
+  box-shadow:0 4px 14px rgba(200,155,43,.3);
+}
+.btn-primary:hover,.kc-wa .kc-btn:hover{
+  background:var(--gold-hover);
+  color:#231105;
+  filter:none;
+  transform:translateY(-2px);
+  box-shadow:0 8px 20px rgba(200,155,43,.36);
+}
+.btn-outline,#copy-order-text-btn,#kitchen-sent-msg .btn-outline{
+  background:var(--paper);
+  color:var(--brown-dark);
+  border:1.5px solid var(--gold);
+  box-shadow:0 2px 8px rgba(39,20,8,.07);
+}
+.btn-outline:hover,#copy-order-text-btn:hover,#kitchen-sent-msg .btn-outline:hover{
+  background:#f8ecd0;
+  filter:none;
+  transform:translateY(-1px);
+  box-shadow:0 6px 14px rgba(39,20,8,.12);
+}
+.hero .btn-outline{
+  background:rgba(255,250,240,.08);
+  color:#fff6e5;
+  border:1.5px solid rgba(235,208,124,.75);
+  box-shadow:none;
+}
+.hero .btn-outline:hover{
+  background:rgba(235,208,124,.18);
+  border-color:var(--gold-light);
+  color:#fff;
+}
+.kc-tel .kc-btn{
+  background:var(--brown);
+  color:#fff6e5;
+  border:1px solid #5c3318;
+  box-shadow:0 4px 12px rgba(39,20,8,.18);
+}
+.btn:active,.kc-btn:active{transform:translateY(1px);box-shadow:0 2px 6px rgba(39,20,8,.16);}
+
+/* --- Hero & Banner trang thai ban --- */
+.hero{
+  background:radial-gradient(ellipse at 50% 0%,rgba(200,155,43,.22),transparent 65%),
+              linear-gradient(180deg,#3d200d 0%,#261206 100%);
+  padding:4.4rem 1.2rem 4.8rem;
+  border-bottom:2px solid rgba(200,155,43,.55);
+}
+.hero h1{font-size:clamp(2rem,4vw,2.85rem);letter-spacing:-.01em;}
+.hero-tagline{max-width:580px;margin:0 auto 2.2rem;font-size:1.12rem;opacity:.92;}
+.hero-actions{max-width:540px;gap:.9rem;}
+.hero-actions .btn{white-space:nowrap;}
+.page-hero{
+  background:radial-gradient(ellipse at 50% 0%,rgba(200,155,43,.18),transparent 70%),
+              linear-gradient(180deg,#3d200d 0%,#261206 100%);
+  border-bottom:2px solid rgba(200,155,43,.55);
+  padding:2.4rem 1.2rem;
+}
+
+/* The trang thai ban (khong de nham la nut bam) */
+.table-banner{
+  width:fit-content;
+  margin:1.1rem auto 0;
+  padding:.55rem 1.35rem;
+  border-radius:999px;
+  background:var(--table-pill);
+  color:#f7f3ea;
+  border:1px solid rgba(235,208,124,.55);
+  font-size:1rem;
+  font-weight:700;
+  box-shadow:0 4px 14px rgba(0,0,0,.18);
+}
+.table-banner::before{
+  content:"";
+  display:inline-block;
+  width:.6rem;height:.6rem;
+  border-radius:50%;
+  background:#5ee39a;
+  box-shadow:0 0 0 3px rgba(94,227,154,.25);
+  flex-shrink:0;
+}
+
+/* --- The mon an & Trang thuc don (Toi uu toc do + da ngon ngu) --- */
+.card{
+  background:var(--paper);
+  border:1px solid var(--line);
+  border-top:3px solid var(--gold);
+  box-shadow:var(--shadow-soft);
+  transition:transform .2s ease,box-shadow .2s ease;
+}
+.card:hover{transform:translateY(-3px);box-shadow:var(--shadow-hover);}
+.menu-section-title{
+  background:linear-gradient(90deg,#3d200d 0%,#522d14 100%);
+  color:#f7e2a4;
+  letter-spacing:.01em;
+  padding:.85rem 1.25rem;
+}
+.menu-list{box-shadow:var(--shadow-soft);}
+.menu-item{
+  content-visibility:auto;
+  contain-intrinsic-size:1px 320px;
+  transition:background-color .16s ease,box-shadow .16s ease;
+}
+.menu-item-photo{
+  border-radius:12px;
+  border:1px solid var(--line);
+  box-shadow:0 4px 12px rgba(39,20,8,.08);
+}
+.menu-item-photo img{transition:transform .35s ease;}
+.menu-item:hover .menu-item-photo img{transform:scale(1.03);}
+
+/* Phan cap ngon ngu thong minh: noi bat ngon ngu dang chon */
+.dish-lo,.dish-en,.dish-vi{transition:color .15s ease;}
+html[data-lang="lo"] .dish-lo{font-size:1.32rem;font-weight:700;color:var(--brown-dark);}
+html[data-lang="lo"] .dish-en,html[data-lang="lo"] .dish-vi{font-size:.94rem;color:#6c5640;}
+html[data-lang="en"] .dish-en{font-size:1.22rem;font-weight:700;color:var(--brown-dark);}
+html[data-lang="en"] .dish-lo{font-size:1.08rem;font-weight:600;color:#6c5640;}
+html[data-lang="en"] .dish-vi{font-size:.94rem;color:#7a634b;}
+html[data-lang="vi"] .dish-vi{font-size:1.22rem;font-weight:700;color:var(--brown-dark);}
+html[data-lang="vi"] .dish-lo{font-size:1.08rem;font-weight:600;color:#6c5640;}
+html[data-lang="vi"] .dish-en{font-size:.94rem;color:#7a634b;}
+
+.menu-item-price{
+  font-size:1.22rem;
+  font-weight:800;
+  color:var(--red);
+  letter-spacing:-.01em;
+}
+.menu-item.selected,.menu-item:has(.select-checkbox:checked){
+  background:#fcf3dc;
+  box-shadow:inset 4px 0 0 var(--gold),inset 0 0 0 1px rgba(200,155,43,.45);
+}
+
+/* Thanh chon mon chuan cham >= 44px */
+.variant-select,.qty-input,.cart-table .cart-qty-input,
+.checkout-form input,.checkout-form textarea,#order-text-preview{
+  font-size:16px;
+}
+.select-check{
+  min-height:46px;
+  border-radius:12px;
+  background:var(--paper);
+  border:1.5px solid var(--gold);
+  box-shadow:0 2px 6px rgba(39,20,8,.07);
+  transition:background-color .15s ease,border-color .15s ease,transform .12s ease;
+}
+.select-check:has(:checked){
+  background:var(--gold);
+  border-color:#b88c1e;
+  color:#231105;
+  box-shadow:0 3px 10px rgba(200,155,43,.28);
+}
+.select-checkbox:checked ~ .select-check-box{background:#234c3e;border-color:#234c3e;}
+.qty-stepper{
+  min-height:46px;
+  border-radius:12px;
+  border:1.5px solid var(--gold);
+  box-shadow:0 2px 6px rgba(39,20,8,.07);
+}
+.qty-btn{background:#f7ecd2;min-height:44px;transition:background-color .14s ease;}
+.qty-btn:hover{background:var(--gold-light);}
+.remove-line-btn{
+  min-width:44px;min-height:44px;
+  display:inline-flex;align-items:center;justify-content:center;
+  border-radius:10px;
+}
+
+/* --- Responsive Mobile 390px --- */
+.noel-badge span,.noel-hours span{display:inline;}
+html[data-lang="lo"] .noel-badge .lang-en,html[data-lang="lo"] .noel-badge .lang-vi,
+html[data-lang="en"] .noel-badge .lang-lo,html[data-lang="en"] .noel-badge .lang-vi,
+html[data-lang="vi"] .noel-badge .lang-lo,html[data-lang="vi"] .noel-badge .lang-en,
+html[data-lang="lo"] .noel-hours .lang-en,html[data-lang="lo"] .noel-hours .lang-vi,
+html[data-lang="en"] .noel-hours .lang-lo,html[data-lang="en"] .noel-hours .lang-vi,
+html[data-lang="vi"] .noel-hours .lang-lo,html[data-lang="vi"] .noel-hours .lang-en,
+html[data-lang="lo"] .menu-item-name>span.lang-en,html[data-lang="lo"] .menu-item-name>span.lang-vi,
+html[data-lang="en"] .menu-item-name>span.lang-lo,html[data-lang="en"] .menu-item-name>span.lang-vi,
+html[data-lang="vi"] .menu-item-name>span.lang-lo,html[data-lang="vi"] .menu-item-name>span.lang-en{display:none;}
+body{overflow-x:clip;}
+@media (max-width:680px){
+  .hero-actions{grid-template-columns:1fr;max-width:340px;}
+  .hero-actions .btn{white-space:normal;width:100%;}
+  .header-actions{gap:.35rem;grid-template-columns:repeat(5,minmax(0,1fr));}
+  .cart-link,.lang-switch button,.nav-toggle{min-width:0;width:100%;min-height:44px;padding:0 .2rem;font-size:.8rem;}
+  .menu-item{padding:1.15rem 1rem;}
+  .footer-bottom p{padding:0 .5rem;line-height:1.5;}
+}
+
+/* --- Ton trong che do giam chuyen dong --- */
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto;}
+  *,*::before,*::after{
+    animation-duration:.01ms !important;
+    animation-iteration-count:1 !important;
+    transition-duration:.01ms !important;
+  }
+}
